@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Flask MongoDB Form</title>
+  </head>
+  <body>
+    <h2>Enter Details</h2>
+
+    {% if error %}
+    <p style="color: red">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+      <label>Name:</label><br />
+      <input type="text" name="name" /><br /><br />
+
+      <label>Email:</label><br />
+      <input type="email" name="email" /><br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <hr />
+    <h3>Saved Names</h3>
+    {% if names %}
+    <ul>
+      {% for person_name in names %}
+      <li>{{ person_name }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No names saved yet.</p>
+    {% endif %}
+  </body>
+</html>
